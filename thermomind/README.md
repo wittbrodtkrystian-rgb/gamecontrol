@@ -25,7 +25,32 @@ Black Box (czarna skrzynka z raportami incydentów), Gaming Center (FPS / 1% low
 
 Wszystkie źródła poza psutil są opcjonalne — bez nich odpowiednie widżety pokazują „Brak danych” z podpowiedzią, co zainstalować.
 
-## Uruchomienie
+## Szybki start
+
+**Windows:** zainstaluj [Python 3.10+](https://www.python.org/downloads/) (zaznacz „Add python.exe to PATH”) i [Node.js LTS](https://nodejs.org/), potem kliknij dwukrotnie:
+
+| Plik | Co robi |
+|---|---|
+| `start.bat` | instaluje zależności (za pierwszym razem), buduje interfejs i uruchamia monitorowanie tego komputera w przeglądarce |
+| `sprawdz-czujniki.bat` | autodiagnostyka: sprawdza każde źródło danych i zapisuje raport `thermomind-check-*.txt` (bez danych osobistych) — do przesłania przy zgłaszaniu problemu |
+| `demo.bat` | tryb demonstracyjny (dane syntetyczne) |
+
+Dla pełnych danych czujników uruchom skrypt **jako administrator** (prawy przycisk → Uruchom jako administrator) i miej włączony LibreHardwareMonitor.
+Skrypty `.bat` nie zostały jeszcze uruchomione na Windows (brak Windowsa w środowisku, w którym powstały) — w razie błędu użyj kroków ręcznych poniżej.
+
+**Linux / macOS:** `./start.sh`, `./start.sh check`, `./start.sh demo` (sprawdzone na Linuksie na czystej kopii repozytorium).
+
+## Autodiagnostyka źródeł danych
+
+```bash
+python -m thermomind_agent --check
+```
+
+Wykrywa adaptery, wykonuje 3 prawdziwe odczyty i wypisuje: środowisko (system, uprawnienia administratora, smartctl, PresentMon),
+stan każdego adaptera z powodem niedostępności, listę kluczowych pomiarów (dostępne / brak) i wszystkie metryki z wartościami.
+Raport (TXT + JSON) trafia do katalogu danych. Nie zawiera nazwy komputera, nazwy użytkownika, ścieżek domowych, numerów seryjnych ani tokenu.
+
+## Uruchomienie ręczne
 
 ### 1. Agent (backend)
 
@@ -54,7 +79,7 @@ python -m thermomind_agent --demo   # tryb demonstracyjny (dane syntetyczne, oso
 
 Agent wypisze adres, np. `http://127.0.0.1:8765/` — otwórz go w przeglądarce (token jest wstrzykiwany do strony automatycznie).
 
-Przydatne opcje: `--port 8765`, `--data-dir <katalog>`, `--print-token`, `--log-level debug`.
+Przydatne opcje: `--open` (otwórz przeglądarkę), `--check` (autodiagnostyka), `--port 8765`, `--data-dir <katalog>`, `--print-token`, `--log-level debug`.
 Dane i ustawienia: Windows `%LOCALAPPDATA%\ThermoMind`, Linux `~/.local/share/thermomind`.
 
 **Windows — pełne dane czujników:** uruchom LibreHardwareMonitor jako administrator i włącz *Options → Remote Web Server → Run*
@@ -73,7 +98,7 @@ Vite przekazuje `/api` i `/ws` do agenta (`THERMOMIND_AGENT`, domyślnie `http:/
 ## Testy
 
 ```bash
-cd thermomind/agent && pytest                 # 87 testów: adaptery (fixture'y), AI Doctor, Black Box, gaming, Health, API/bezpieczeństwo
+cd thermomind/agent && pytest                 # 91 testów: adaptery (fixture'y), AI Doctor, Black Box, gaming, Health, API/bezpieczeństwo, autodiagnostyka
 cd thermomind/web   && npm test               # 24 testy: i18n PL/EN, układ pulpitu, formatowanie, magazyn telemetrii, ocena audio
 cd thermomind/web   && npm run typecheck
 cd thermomind/web   && npm run build && npm run e2e   # Playwright: agent --demo + wszystkie strony, desktop i telefon, 3 motywy

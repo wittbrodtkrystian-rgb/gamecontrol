@@ -23,6 +23,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--tls-cert", type=Path)
     p.add_argument("--tls-key", type=Path)
     p.add_argument("--print-token", action="store_true", help="wypisz token API i zakończ")
+    p.add_argument("--check", action="store_true", help="sprawdź źródła danych, zapisz raport autodiagnostyki i zakończ")
+    p.add_argument("--open", action="store_true", help="otwórz interfejs w przeglądarce po starcie")
     p.add_argument("--log-level", default="info")
     a = p.parse_args(argv)
 
@@ -32,6 +34,11 @@ def main(argv: list[str] | None = None) -> int:
     if a.print_token:
         print(token)
         return 0
+    if a.check:
+        from .config import SettingsStore
+        from .core.selfcheck import main_check
+
+        return main_check(data_dir, SettingsStore(data_dir / "settings.json").settings)
 
     remote = a.host not in LOOPBACK
     if remote and not a.allow_remote:
@@ -58,6 +65,13 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  Dane: {data_dir}")
     print(f"  Interfejs: {scheme}://{shown}:{a.port}/")
     print(f"  (dev / Vite: http://localhost:5173/#token={token})\n")
+    if not a.web_dist.is_dir():
+        print("  Uwaga: brak zbudowanego interfejsu (web/dist) — uruchom `npm install && npm run build` w katalogu web.\n")
+    if a.open:
+        import threading
+        import webbrowser
+
+        threading.Timer(1.5, webbrowser.open, args=(f"{scheme}://{shown}:{a.port}/",)).start()
     uvicorn.run(app, host=a.host, port=a.port, log_level="warning", ssl_certfile=str(a.tls_cert) if a.tls_cert else None,
                 ssl_keyfile=str(a.tls_key) if a.tls_key else None, ws_max_size=65536)
     return 0

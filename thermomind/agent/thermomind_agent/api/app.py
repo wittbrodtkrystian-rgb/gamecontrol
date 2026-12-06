@@ -312,5 +312,21 @@ def create_app(runtime: Runtime, token: str, web_dist: Path | None = None, allow
                 if f.is_file() and root in f.parents:
                     return FileResponse(f, headers={"Cache-Control": "public, max-age=31536000, immutable"} if "/assets/" in f.as_posix() else None)
             return HTMLResponse(injected, headers={"Cache-Control": "no-store"})
+    else:
+        @app.get("/", include_in_schema=False)
+        def no_ui():
+            # bez skryptów i bez tokenu — tylko informacja, jak zbudować interfejs
+            return HTMLResponse(NO_UI_HTML, status_code=503, headers={"Cache-Control": "no-store"})
 
     return app
+
+
+NO_UI_HTML = """<!doctype html><html lang="pl"><meta charset="utf-8"><title>ThermoMind AI — brak interfejsu</title>
+<body style="font-family:system-ui,sans-serif;background:#071321;color:#F1F5F9;max-width:640px;margin:10vh auto;padding:0 24px;line-height:1.6">
+<h1 style="font-weight:600">ThermoMind AI — agent działa</h1>
+<p>Interfejs graficzny nie został jeszcze zbudowany (brak katalogu <code>thermomind/web/dist</code>).</p>
+<ol><li>Zainstaluj Node.js LTS (nodejs.org).</li>
+<li>W katalogu <code>thermomind/web</code> uruchom: <code>npm install</code>, a potem <code>npm run build</code>.</li>
+<li>Uruchom agenta ponownie i odśwież tę stronę.</li></ol>
+<p style="color:#94A3B8">Na Windows skrypt <code>start-windows.bat</code> robi to automatycznie, jeśli Node.js jest zainstalowany.</p>
+</body></html>"""
