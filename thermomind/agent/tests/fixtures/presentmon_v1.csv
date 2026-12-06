@@ -1,0 +1,5 @@
+Application,ProcessID,SwapChainAddress,Runtime,SyncInterval,PresentFlags,Dropped,TimeInSeconds,msInPresentAPI,msBetweenPresents,AllowsTearing,PresentMode,msUntilRenderComplete,msUntilDisplayed
+game.exe,1234,0x1,DXGI,0,0,0,0.1,0.2,6.94,1,Hardware: Independent Flip,1.0,8.0
+game.exe,1234,0x1,DXGI,0,0,0,0.11,0.2,7.10,1,Hardware: Independent Flip,1.0,8.0
+game.exe,1234,0x1,DXGI,0,0,1,0.12,0.2,NA,1,Hardware: Independent Flip,1.0,8.0
+game.exe,1234,0x1,DXGI,0,0,0,0.20,0.2,48.5,1,Hardware: Independent Flip,1.0,8.0

@@ -1,0 +1,711 @@
+{
+  "$comment": "Wygenerowano: python -m thermomind_agent.export_schema — nie edytuj ręcznie.",
+  "definitions": {
+    "Snapshot": {
+      "$defs": {
+        "AdapterStatus": {
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "available": {
+              "title": "Available",
+              "type": "boolean"
+            },
+            "detail": {
+              "title": "Detail",
+              "type": "string"
+            },
+            "priority": {
+              "title": "Priority",
+              "type": "integer"
+            },
+            "read_ms": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Read Ms"
+            },
+            "last_error": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Last Error"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "available",
+            "detail",
+            "priority"
+          ],
+          "title": "AdapterStatus",
+          "type": "object"
+        },
+        "Component": {
+          "enum": [
+            "cpu",
+            "gpu",
+            "memory",
+            "storage",
+            "motherboard",
+            "fan",
+            "battery",
+            "system",
+            "game",
+            "agent"
+          ],
+          "title": "Component",
+          "type": "string"
+        },
+        "MetricStats": {
+          "properties": {
+            "cur": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cur"
+            },
+            "min": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min"
+            },
+            "max": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max"
+            },
+            "avg": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Avg"
+            },
+            "n": {
+              "title": "N",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "cur",
+            "min",
+            "max",
+            "avg",
+            "n"
+          ],
+          "title": "MetricStats",
+          "type": "object"
+        },
+        "Reading": {
+          "description": "Pojedynczy odczyt czujnika. `value=None` oznacza brak danych (nigdy wartości zmyślonej).",
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "component": {
+              "$ref": "#/$defs/Component"
+            },
+            "kind": {
+              "$ref": "#/$defs/SensorKind"
+            },
+            "label": {
+              "title": "Label",
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Value"
+            },
+            "unit": {
+              "title": "Unit",
+              "type": "string"
+            },
+            "source": {
+              "title": "Source",
+              "type": "string"
+            },
+            "hardware": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Hardware"
+            },
+            "quality": {
+              "default": "measured",
+              "enum": [
+                "measured",
+                "nominal",
+                "derived"
+              ],
+              "title": "Quality",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "component",
+            "kind",
+            "label",
+            "value",
+            "unit",
+            "source"
+          ],
+          "title": "Reading",
+          "type": "object"
+        },
+        "SensorKind": {
+          "enum": [
+            "temperature",
+            "load",
+            "clock",
+            "voltage",
+            "power",
+            "fan",
+            "data",
+            "fps",
+            "frametime",
+            "time",
+            "level",
+            "flag"
+          ],
+          "title": "SensorKind",
+          "type": "string"
+        }
+      },
+      "properties": {
+        "ts": {
+          "title": "Ts",
+          "type": "number"
+        },
+        "mode": {
+          "enum": [
+            "live",
+            "demo"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "readings": {
+          "items": {
+            "$ref": "#/$defs/Reading"
+          },
+          "title": "Readings",
+          "type": "array"
+        },
+        "stats": {
+          "additionalProperties": {
+            "$ref": "#/$defs/MetricStats"
+          },
+          "title": "Stats",
+          "type": "object"
+        },
+        "adapters": {
+          "items": {
+            "$ref": "#/$defs/AdapterStatus"
+          },
+          "title": "Adapters",
+          "type": "array"
+        }
+      },
+      "required": [
+        "ts",
+        "mode",
+        "readings"
+      ],
+      "title": "Snapshot",
+      "type": "object"
+    },
+    "DoctorReport": {
+      "$defs": {
+        "Component": {
+          "enum": [
+            "cpu",
+            "gpu",
+            "memory",
+            "storage",
+            "motherboard",
+            "fan",
+            "battery",
+            "system",
+            "game",
+            "agent"
+          ],
+          "title": "Component",
+          "type": "string"
+        },
+        "Diagnosis": {
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "rule": {
+              "title": "Rule",
+              "type": "string"
+            },
+            "component": {
+              "$ref": "#/$defs/Component"
+            },
+            "severity": {
+              "enum": [
+                "info",
+                "warning",
+                "critical"
+              ],
+              "title": "Severity",
+              "type": "string"
+            },
+            "certainty": {
+              "enum": [
+                "confirmed",
+                "likely",
+                "possible"
+              ],
+              "title": "Certainty",
+              "type": "string"
+            },
+            "confidence": {
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "evidence_quality": {
+              "title": "Evidence Quality",
+              "type": "string"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "description": {
+              "title": "Description",
+              "type": "string"
+            },
+            "probable_cause": {
+              "title": "Probable Cause",
+              "type": "string"
+            },
+            "evidence": {
+              "items": {
+                "$ref": "#/$defs/Evidence"
+              },
+              "title": "Evidence",
+              "type": "array"
+            },
+            "recommendations": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Recommendations",
+              "type": "array"
+            },
+            "alternatives": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Alternatives",
+              "type": "array"
+            },
+            "detected_at": {
+              "title": "Detected At",
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "rule",
+            "component",
+            "severity",
+            "certainty",
+            "confidence",
+            "evidence_quality",
+            "title",
+            "description",
+            "probable_cause",
+            "evidence",
+            "recommendations",
+            "alternatives",
+            "detected_at"
+          ],
+          "title": "Diagnosis",
+          "type": "object"
+        },
+        "Evidence": {
+          "properties": {
+            "label": {
+              "title": "Label",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "string"
+            },
+            "metric": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Metric"
+            },
+            "detail": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Detail"
+            }
+          },
+          "required": [
+            "label",
+            "value"
+          ],
+          "title": "Evidence",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "generated_at": {
+          "title": "Generated At",
+          "type": "number"
+        },
+        "mode": {
+          "enum": [
+            "live",
+            "demo"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "window_s": {
+          "title": "Window S",
+          "type": "number"
+        },
+        "samples": {
+          "title": "Samples",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "info",
+            "warning",
+            "critical",
+            "insufficient_data"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "engine": {
+          "default": "deterministic+statistical",
+          "title": "Engine",
+          "type": "string"
+        },
+        "missing_metrics": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Metrics",
+          "type": "array"
+        },
+        "diagnoses": {
+          "items": {
+            "$ref": "#/$defs/Diagnosis"
+          },
+          "title": "Diagnoses",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "generated_at",
+        "mode",
+        "window_s",
+        "samples",
+        "status",
+        "diagnoses"
+      ],
+      "title": "DoctorReport",
+      "type": "object"
+    },
+    "Event": {
+      "$defs": {
+        "Component": {
+          "enum": [
+            "cpu",
+            "gpu",
+            "memory",
+            "storage",
+            "motherboard",
+            "fan",
+            "battery",
+            "system",
+            "game",
+            "agent"
+          ],
+          "title": "Component",
+          "type": "string"
+        }
+      },
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "ts": {
+          "title": "Ts",
+          "type": "number"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "component": {
+          "$ref": "#/$defs/Component"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "metric": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metric"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "data": {
+          "additionalProperties": true,
+          "title": "Data",
+          "type": "object"
+        }
+      },
+      "required": [
+        "ts",
+        "type",
+        "severity",
+        "component",
+        "title"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "FrameStats": {
+      "properties": {
+        "frames": {
+          "title": "Frames",
+          "type": "integer"
+        },
+        "duration_s": {
+          "title": "Duration S",
+          "type": "number"
+        },
+        "avg_fps": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Avg Fps"
+        },
+        "p1_low_fps": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "P1 Low Fps"
+        },
+        "p01_low_fps": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "P01 Low Fps"
+        },
+        "median_frametime_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Median Frametime Ms"
+        },
+        "p99_frametime_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "P99 Frametime Ms"
+        },
+        "p999_frametime_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "P999 Frametime Ms"
+        },
+        "max_frametime_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Frametime Ms"
+        },
+        "stutter_count": {
+          "title": "Stutter Count",
+          "type": "integer"
+        },
+        "stutter_pct": {
+          "title": "Stutter Pct",
+          "type": "number"
+        }
+      },
+      "required": [
+        "frames",
+        "duration_s",
+        "avg_fps",
+        "p1_low_fps",
+        "p01_low_fps",
+        "median_frametime_ms",
+        "p99_frametime_ms",
+        "p999_frametime_ms",
+        "max_frametime_ms",
+        "stutter_count",
+        "stutter_pct"
+      ],
+      "title": "FrameStats",
+      "type": "object"
+    }
+  }
+}
