@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/* ===== ThermoMind Glass Premium — tokeny =====
+   Trzy motywy: glass (domyślny), dark (bez przezroczystości), light.
+   Kolory statusu są zarezerwowane: ok / warn / crit — zawsze z ikoną i etykietą. */
+:root,
+[data-theme="glass"] {
+  --tm-bg: #071321;
+  --tm-bg-2: #0a1a2d;
+  --tm-surface: rgba(148, 178, 214, 0.055);
+  --tm-surface-strong: rgba(148, 178, 214, 0.09);
+  --tm-surface-solid: #0d1e33;
+  --tm-border: rgba(148, 178, 214, 0.13);
+  --tm-border-strong: rgba(148, 178, 214, 0.22);
+  --tm-highlight: rgba(255, 255, 255, 0.06);
+  --tm-text: #f1f5f9;
+  --tm-muted: #94a3b8;
+  --tm-faint: #64748b;
+  --tm-accent: #38bdf8;
+  --tm-accent-2: #2dd4bf;
+  --tm-ok: #34d399;
+  --tm-warn: #fbbf24;
+  --tm-crit: #f87171;
+  --tm-blur: 22px;
+  --tm-shadow: 0 1px 0 0 var(--tm-highlight) inset, 0 18px 40px -24px rgba(0, 0, 0, 0.7);
+  --tm-chart-1: #338ced;
+  --tm-chart-2: #e76624;
+  --tm-chart-3: #1baf7f;
+  --tm-chart-4: #a26ee8;
+  --tm-grid: rgba(148, 178, 214, 0.09);
+  color-scheme: dark;
+}
+
+[data-theme="dark"] {
+  --tm-surface: #0c1b2e;
+  --tm-surface-strong: #10233a;
+  --tm-surface-solid: #0c1b2e;
+  --tm-border: #17304c;
+  --tm-border-strong: #21406a;
+  --tm-blur: 0px;
+  --tm-shadow: 0 10px 30px -22px rgba(0, 0, 0, 0.8);
+}
+
+[data-theme="light"] {
+  --tm-bg: #eef2f7;
+  --tm-bg-2: #e3e9f1;
+  --tm-surface: rgba(255, 255, 255, 0.72);
+  --tm-surface-strong: rgba(255, 255, 255, 0.9);
+  --tm-surface-solid: #ffffff;
+  --tm-border: rgba(15, 33, 56, 0.09);
+  --tm-border-strong: rgba(15, 33, 56, 0.16);
+  --tm-highlight: rgba(255, 255, 255, 0.9);
+  --tm-text: #0b1726;
+  --tm-muted: #4b5b6e;
+  --tm-faint: #7b8898;
+  --tm-accent: #0284c7;
+  --tm-accent-2: #0d9488;
+  --tm-ok: #047857;
+  --tm-warn: #b45309;
+  --tm-crit: #dc2626;
+  --tm-shadow: 0 1px 0 0 var(--tm-highlight) inset, 0 14px 34px -24px rgba(15, 33, 56, 0.35);
+  --tm-chart-1: #257de0;
+  --tm-chart-2: #f47230;
+  --tm-chart-3: #0f9468;
+  --tm-chart-4: #8d56d6;
+  --tm-grid: rgba(15, 33, 56, 0.07);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--tm-bg);
+  --color-surface: var(--tm-surface);
+  --color-surface-strong: var(--tm-surface-strong);
+  --color-solid: var(--tm-surface-solid);
+  --color-line: var(--tm-border);
+  --color-line-strong: var(--tm-border-strong);
+  --color-fg: var(--tm-text);
+  --color-muted: var(--tm-muted);
+  --color-faint: var(--tm-faint);
+  --color-accent: var(--tm-accent);
+  --color-accent2: var(--tm-accent-2);
+  --color-ok: var(--tm-ok);
+  --color-warn: var(--tm-warn);
+  --color-crit: var(--tm-crit);
+  --font-sans: "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Inter", sans-serif;
+  --font-display: "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "SF Mono", "Cascadia Code", "JetBrains Mono", ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--tm-bg);
+  color: var(--tm-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Tło: dwie bardzo subtelne poświaty — szkło potrzebuje czegoś za sobą, ale bez neonów. */
+.tm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 12% -10%, color-mix(in oklab, var(--tm-accent) 11%, transparent), transparent 70%),
+    radial-gradient(50rem 36rem at 100% 0%, color-mix(in oklab, var(--tm-accent-2) 8%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--tm-bg) 0%, var(--tm-bg-2) 100%);
+}
+[data-theme="dark"] .tm-backdrop {
+  background: var(--tm-bg);
+}
+
+.glass {
+  background: linear-gradient(180deg, var(--tm-surface-strong), var(--tm-surface));
+  border: 1px solid var(--tm-border);
+  box-shadow: var(--tm-shadow);
+  backdrop-filter: blur(var(--tm-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--tm-blur)) saturate(140%);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "ss01" 1;
+}
+
+.label-caps {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tm-muted);
+  font-weight: 500;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tm-accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--tm-accent) 35%, transparent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--tm-border-strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

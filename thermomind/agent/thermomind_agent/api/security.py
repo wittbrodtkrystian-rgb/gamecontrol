@@ -15,7 +15,7 @@ TOKEN_HEADER = "x-thermomind-token"
 PUBLIC_PATHS = {"/api/health"}
 
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
-       "connect-src 'self' ws://127.0.0.1:* ws://localhost:* ws://[::1]:*; font-src 'self'; media-src 'self' blob:; "
+       "connect-src 'self' ws://127.0.0.1:* ws://localhost:* wss://127.0.0.1:* wss://localhost:*; font-src 'self'; media-src 'self' blob:; "
        "frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
 SECURITY_HEADERS = [
     (b"x-content-type-options", b"nosniff"), (b"x-frame-options", b"DENY"), (b"referrer-policy", b"no-referrer"),

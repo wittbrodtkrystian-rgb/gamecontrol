@@ -3,6 +3,8 @@
 Etap 1 (MVP): strona publiczna, rejestracja/logowanie, panel klienta, panel administratora, katalog gier i pakietów,
 zamówienia, płatności i provisioning w **trybie DEMO** (symulacja), baza PostgreSQL, testy.
 
+> Katalog `thermomind/` zawiera osobny produkt — **ThermoMind AI** (monitorowanie i diagnostyka komputera). Instrukcja: [thermomind/README.md](thermomind/README.md).
+
 > ⚠️ **TRYB DEMO**: serwery są symulowane, a „płatność" nie pobiera żadnych pieniędzy. Prawdziwy Pterodactyl i Stripe to Etap 2/3.
 
 Stack: Next.js 15 + TypeScript, Tailwind CSS, PostgreSQL + Prisma, Zod. Redis jest w `docker-compose.yml`, ale **w Etapie 1 nie jest używany**

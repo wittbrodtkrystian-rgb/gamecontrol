@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import time
 
 import httpx
 import pytest
@@ -46,6 +47,7 @@ def test_snapshot_history_and_stats(tmp_path):
     with c:
         for _ in range(3):
             c.portal.call(rt.tick)
+            time.sleep(0.002)  # samples_raw: klucz = ts w ms; w pracy próbki dzieli ≥ 250 ms
         snap = c.get("/api/snapshot", headers=H).json()
         assert snap["mode"] == "demo" and any(r["id"] == "cpu.temp" for r in snap["readings"])
         assert snap["stats"]["cpu.temp"]["n"] >= 3
@@ -87,6 +89,7 @@ def test_doctor_blackbox_and_exports(tmp_path):
     with c:
         for _ in range(12):
             c.portal.call(rt.tick)
+            time.sleep(0.002)  # samples_raw: klucz = ts w ms; w pracy próbki dzieli ≥ 250 ms
         d = c.get("/api/doctor?window_s=60&lang=en", headers=H).json()
         assert d["mode"] == "demo" and d["samples"] >= 12
         inc = c.post("/api/blackbox/incidents", headers=H, json={"note": "gra się zawiesiła"}).json()
