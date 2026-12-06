@@ -1,0 +1,53 @@
+{"id":0,"Text":"Sensor","Min":"Min","Value":"Value","Max":"Max","ImageURL":"","Children":[
+ {"id":1,"Text":"DESKTOP-TEST","Min":"","Value":"","Max":"","ImageURL":"images_icon/computer.png","Children":[
+  {"id":2,"Text":"ASUS ROG STRIX B650-A","Min":"","Value":"","Max":"","ImageURL":"images_icon/mainboard.png","HardwareId":"/motherboard","Children":[
+   {"id":3,"Text":"Nuvoton NCT6799D","Min":"","Value":"","Max":"","ImageURL":"images_icon/chip.png","HardwareId":"/lpc/nct6799d/0","Children":[
+    {"id":4,"Text":"Voltages","Min":"","Value":"","Max":"","ImageURL":"images_icon/voltage.png","Children":[
+     {"id":5,"Text":"Vcore","Min":"0,912 V","Value":"1,248 V","Max":"1,302 V","ImageURL":"images/transparent.png","Children":[]},
+     {"id":6,"Text":"+12V","Min":"12,096 V","Value":"12,096 V","Max":"12,192 V","ImageURL":"images/transparent.png","Children":[]},
+     {"id":7,"Text":"Voltage #7","Min":"0,5 V","Value":"0,6 V","Max":"0,7 V","ImageURL":"images/transparent.png","Children":[]}]},
+    {"id":8,"Text":"Temperatures","Min":"","Value":"","Max":"","ImageURL":"images_icon/temperature.png","Children":[
+     {"id":9,"Text":"System","Min":"30,0 °C","Value":"34,5 °C","Max":"38,0 °C","ImageURL":"images/transparent.png","Children":[]},
+     {"id":10,"Text":"VRM MOS","Min":"40,0 °C","Value":"52,0 °C","Max":"61,0 °C","ImageURL":"images/transparent.png","Children":[]}]},
+    {"id":11,"Text":"Fans","Min":"","Value":"","Max":"","ImageURL":"images_icon/fan.png","Children":[
+     {"id":12,"Text":"CPU Fan","Min":"610 RPM","Value":"1 234 RPM","Max":"1 650 RPM","ImageURL":"images/transparent.png","Children":[]}]}]}]},
+  {"id":20,"Text":"AMD Ryzen 7 7800X3D","Min":"","Value":"","Max":"","ImageURL":"images_icon/cpu.png","HardwareId":"/amdcpu/0","Children":[
+   {"id":21,"Text":"Voltages","Min":"","Value":"","Max":"","ImageURL":"images_icon/voltage.png","Children":[
+    {"id":22,"Text":"Core (SVI2 TFN)","Min":"0,9 V","Value":"1,1 V","Max":"1,2 V","ImageURL":"images/transparent.png","Children":[]}]},
+   {"id":23,"Text":"Clocks","Min":"","Value":"","Max":"","ImageURL":"images_icon/clock.png","Children":[
+    {"id":24,"Text":"Core #1","Min":"","Value":"4950,0 MHz","Max":"","ImageURL":"images/transparent.png","Children":[]},
+    {"id":25,"Text":"Core #2","Min":"","Value":"4850,0 MHz","Max":"","ImageURL":"images/transparent.png","Children":[]}]},
+   {"id":26,"Text":"Temperatures","Min":"","Value":"","Max":"","ImageURL":"images_icon/temperature.png","Children":[
+    {"id":27,"Text":"Core (Tctl/Tdie)","Min":"40,0 °C","Value":"71,3 °C","Max":"84,0 °C","ImageURL":"images/transparent.png","Children":[]}]},
+   {"id":28,"Text":"Load","Min":"","Value":"","Max":"","ImageURL":"images_icon/load.png","Children":[
+    {"id":29,"Text":"CPU Total","Min":"","Value":"35,2 %","Max":"","ImageURL":"images/transparent.png","Children":[]},
+    {"id":30,"Text":"CPU Core Max","Min":"","Value":"88,0 %","Max":"","ImageURL":"images/transparent.png","Children":[]}]},
+   {"id":31,"Text":"Powers","Min":"","Value":"","Max":"","ImageURL":"images_icon/power.png","Children":[
+    {"id":32,"Text":"Package","Min":"","Value":"64,7 W","Max":"","ImageURL":"images/transparent.png","Children":[]}]}]},
+  {"id":40,"Text":"NVIDIA GeForce RTX 4070","Min":"","Value":"","Max":"","ImageURL":"images_icon/nvidia.png","HardwareId":"/gpu-nvidia/0","Children":[
+   {"id":41,"Text":"Temperatures","Min":"","Value":"","Max":"","ImageURL":"images_icon/temperature.png","Children":[
+    {"id":42,"Text":"GPU Core","Min":"","Value":"66,0 °C","Max":"","ImageURL":"images/transparent.png","Children":[]},
+    {"id":43,"Text":"GPU Hot Spot","Min":"","Value":"78,5 °C","Max":"","ImageURL":"images/transparent.png","Children":[]},
+    {"id":44,"Text":"GPU Memory Junction","Min":"","Value":"72,0 °C","Max":"","ImageURL":"images/transparent.png","Children":[]}]},
+   {"id":45,"Text":"Load","Min":"","Value":"","Max":"","ImageURL":"images_icon/load.png","Children":[
+    {"id":46,"Text":"GPU Core","Min":"","Value":"97,0 %","Max":"","ImageURL":"images/transparent.png","Children":[]}]},
+   {"id":47,"Text":"Clocks","Min":"","Value":"","Max":"","ImageURL":"images_icon/clock.png","Children":[
+    {"id":48,"Text":"GPU Core","Min":"","Value":"2715,0 MHz","Max":"","ImageURL":"images/transparent.png","Children":[]},
+    {"id":49,"Text":"GPU Memory","Min":"","Value":"10501,0 MHz","Max":"","ImageURL":"images/transparent.png","Children":[]}]},
+   {"id":50,"Text":"Powers","Min":"","Value":"","Max":"","ImageURL":"images_icon/power.png","Children":[
+    {"id":51,"Text":"GPU Package","Min":"","Value":"193,4 W","Max":"","ImageURL":"images/transparent.png","Children":[]}]},
+   {"id":52,"Text":"Data","Min":"","Value":"","Max":"","ImageURL":"images_icon/data.png","Children":[
+    {"id":53,"Text":"GPU Memory Used","Min":"","Value":"7372,8 MB","Max":"","ImageURL":"images/transparent.png","Type":"SmallData","Children":[]},
+    {"id":54,"Text":"GPU Memory Total","Min":"","Value":"12288,0 MB","Max":"","ImageURL":"images/transparent.png","Type":"SmallData","Children":[]}]}]},
+  {"id":60,"Text":"Generic Memory","Min":"","Value":"","Max":"","ImageURL":"images_icon/ram.png","HardwareId":"/ram","Children":[
+   {"id":61,"Text":"Load","Min":"","Value":"","Max":"","ImageURL":"images_icon/load.png","Children":[
+    {"id":62,"Text":"Memory","Min":"","Value":"49,4 %","Max":"","ImageURL":"images/transparent.png","Children":[]}]},
+   {"id":63,"Text":"Data","Min":"","Value":"","Max":"","ImageURL":"images_icon/data.png","Children":[
+    {"id":64,"Text":"Memory Used","Min":"","Value":"15,8 GB","Max":"","ImageURL":"images/transparent.png","Children":[]},
+    {"id":65,"Text":"Memory Available","Min":"","Value":"16,2 GB","Max":"","ImageURL":"images/transparent.png","Children":[]}]}]},
+  {"id":70,"Text":"Samsung SSD 990 PRO 2TB","Min":"","Value":"","Max":"","ImageURL":"images_icon/hdd.png","HardwareId":"/nvme/0","Children":[
+   {"id":71,"Text":"Temperatures","Min":"","Value":"","Max":"","ImageURL":"images_icon/temperature.png","Children":[
+    {"id":72,"Text":"Composite Temperature","Min":"","Value":"44,0 °C","Max":"","ImageURL":"images/transparent.png","Children":[]}]},
+   {"id":73,"Text":"Levels","Min":"","Value":"","Max":"","ImageURL":"images_icon/level.png","Children":[
+    {"id":74,"Text":"Available Spare","Min":"","Value":"100,0 %","Max":"","ImageURL":"images/transparent.png","Children":[]}]}]}
+ ]}]}
